@@ -6,6 +6,7 @@ import { TarjetaHeroe } from "./components/tarjetaHero/TarjetaHero";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar } from "../../../packages/dominio/reclutar";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 
 export function App() {
   // Guarda si los héroes están cargando, listos o hubo un error.
@@ -26,6 +27,12 @@ export function App() {
 
   // Guarda los héroes reclutados.
   const [equipo, setEquipo] = useState<Heroe[]>([]);
+
+  // Prepara la etiqueta de ejemplo, incluida la comprobación de presupuesto 0.
+  const etiqueta = etiquetaMision({
+    nombre: "Apagón en el puerto",
+    presupuesto: 0,
+  });
 
   // Carga el catálogo cuando se abre la app o se solicita un reintento.
   useEffect(() => {
@@ -94,6 +101,8 @@ export function App() {
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
         {/* Muestra cuántos héroes hay en el equipo. */}
         <p>Equipo: {equipo.length}/4 héroes</p>
+        {/* Muestra el nombre y el presupuesto de la misión. */}
+        <p>{etiqueta.nombre} · {etiqueta.presupuesto} créditos</p>
       </header>
 
       {/* Muestra el coste, la potencia y los roles del equipo reclutado */}

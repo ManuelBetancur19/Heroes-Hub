@@ -46,10 +46,10 @@ Pendiente: Ninguno
 
 ## Módulo 3 · JavaScript moderno
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo:packages/dominio/etiqueta.ts` (`etiquetaMision`); `labs/vite/src/App.tsx` (importa la función y muestra la etiqueta en el encabezado).
+Prueba o captura: Pendiente de registrar los resultados de las pruebas: sin misión devuelve “Sin misión” y `100`; conserva un presupuesto `0` y un nombre vacío.
+Qué aprendí: Aprendí a desestructurar datos, usar `??` para valores por defecto que conservan `0` y `""`.
+Pendiente: Implementar el import dinámico que carga el detalle al abrir una misión y confirmar que las pruebas pasaron.
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
