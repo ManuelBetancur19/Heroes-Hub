@@ -3,12 +3,14 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { CatalogoSchema } from "../../../packages/dominio/esquemas";
 import { TarjetaHeroe } from "./components/tarjetaHero/TarjetaHero";
+import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 
 export function App() {
 
   const [estado, setEstado] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando", });
   const [intento, setIntento] = useState(0);
   const [heroeSeleccionado, setHeroeSeleccionado] = useState<Heroe | null>(null);
+  const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
 
@@ -39,6 +41,8 @@ export function App() {
 
   }, [intento]);
 
+  const visibles = estado.estado === "listo" ? filtrarHeroes(estado.datos, busqueda) : [];
+
   return <main>
 
     <header>
@@ -51,11 +55,18 @@ export function App() {
       Héroe seleccionado: {heroeSeleccionado?.nombre ?? "Ninguno"}
     </p>
 
+    <input
+      type="search"
+      value={busqueda}
+      onChange={evento => setBusqueda(evento.target.value)}
+      placeholder="Buscar héroe"
+    />
+
     {estado.estado === "cargando" ? <p role="status">Buscando héroes…</p> : estado.estado === "error" ? <div role="alert"><p>{estado.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
-      <h2>{estado.datos.length} héroes disponibles</h2>
+      <h2>{visibles.length} héroes encontrados</h2>
 
       <div className="catalogo">
-        {estado.datos.map(heroe => (
+        {visibles.map(heroe => (
           <TarjetaHeroe
             key={heroe.id}
             heroe={heroe}
