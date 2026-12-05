@@ -1,96 +1,114 @@
+/* Incluye padding y bordes dentro del tamaño total de cada elemento. */
 * {
-    box-sizing: border-box
+  box-sizing: border-box;
 }
 
+/* Estilos generales de la página. */
 body {
-    margin: 0;
-    background: #0c181a;
-    color: #eef5ec;
-    font: 16px/1.6 system-ui
+  margin: 0;
+  background: #0c181a;
+  color: #eef5ec;
+  font: 16px/1.6 system-ui;
 }
 
+/* Centra el contenido y limita su ancho. */
 main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 40px 24px
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 24px;
 }
 
+/* Da espacio al encabezado y añade una línea debajo. */
 header {
-    padding: 40px 0 60px;
-    border-bottom: 1px solid #415755
+  padding: 40px 0 60px;
+  border-bottom: 1px solid #415755;
 }
 
-header>p:first-child {
-    color: #c9ee85;
-    letter-spacing: .15em;
-    font-size: 12px
+/* Destaca el primer párrafo del encabezado. */
+header > p:first-child {
+  color: #c9ee85;
+  letter-spacing: 0.15em;
+  font-size: 12px;
 }
 
+/* Ajusta el tamaño y los márgenes del título principal. */
 h1 {
-    font-size: clamp(48px, 10vw, 90px);
-    line-height: 1;
-    margin: 24px 0
+  font-size: clamp(48px, 10vw, 90px);
+  line-height: 1;
+  margin: 24px 0;
 }
 
+/* Separa los subtítulos del contenido anterior. */
 h2 {
-    margin-top: 40px
+  margin-top: 40px;
 }
 
+/* Organiza las tarjetas en columnas y deja espacio entre ellas.
+   auto-fill ayuda a que una sola tarjeta no se estire por toda la fila. */
 .catalogo {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 20px
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
 }
 
+/* Da estilo al contenedor de cada tarjeta. */
 article {
-    background: #172c2e;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform .2s
+  background: #172c2e;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
 }
 
+/* Eleva un poco la tarjeta al pasar el cursor. */
 article:hover {
-    transform: translateY(-4px)
+  transform: translateY(-4px);
 }
 
+/* Mantiene cuadrada la zona del retrato y evita repetir la imagen. */
 .retrato {
-    aspect-ratio: 1;
-    background-repeat: no-repeat
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
 }
 
+/* Añade espacio alrededor de los datos del héroe. */
 .ficha {
-    padding: 20px
+  padding: 20px;
 }
 
+/* Ajusta el tamaño y los márgenes del nombre del héroe. */
 h3 {
-    font-size: 25px;
-    margin: 8px 0
+  font-size: 25px;
+  margin: 8px 0;
 }
 
+/* Usa el color de acento para el rol. */
 small {
-    color: #c9ee85
+  color: #c9ee85;
 }
 
+/* Da estilo y área de clic al botón. */
 button {
-    padding: 12px 20px;
-    background: #c9ee85;
-    border: 0;
-    border-radius: 6px;
-    font: inherit;
-    cursor: pointer
+  padding: 12px 20px;
+  background: #c9ee85;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
 }
 
+/* Hace visible el foco del botón al navegar con el teclado. */
 button:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px
+  outline: 3px solid white;
+  outline-offset: 4px;
 }
 
-@media(prefers-reduced-motion:reduce) {
-    article {
-        transition: none
-    }
+/* Reduce animaciones si la persona configuró esa preferencia. */
+@media (prefers-reduced-motion: reduce) {
+  article {
+    transition: none;
+  }
 
-    article:hover {
-        transform: none
-    }
+  article:hover {
+    transform: none;
+  }
 }
