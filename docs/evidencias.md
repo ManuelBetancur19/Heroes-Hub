@@ -39,10 +39,10 @@ Pendiente: Ninguno
 
 ## Módulo 3 · Spread y rest
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/reclutar.ts` (`reclutar` y `sumarCreditos`); `packages/dominio/resumir.ts` (usa `sumarCreditos` para calcular el coste); `labs/vite/src/App.tsx` (estado `equipo`, callback `onReclutar` y contador).
+Prueba o captura: ![alt text](reclutar_equipo.png)
+Qué aprendí: Aprendí a usar spread para crear un equipo nuevo sin modificar el arreglo original y rest para reunir varios costes y sumarlos.
+Pendiente: Ninguno
 
 ## Módulo 3 · JavaScript moderno
 

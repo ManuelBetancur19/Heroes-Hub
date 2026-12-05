@@ -5,6 +5,7 @@ import { CatalogoSchema } from "../../../packages/dominio/esquemas";
 import { TarjetaHeroe } from "./components/tarjetaHero/TarjetaHero";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar } from "../../../packages/dominio/reclutar";
 
 export function App() {
   // Guarda si los héroes están cargando, listos o hubo un error.
@@ -22,6 +23,9 @@ export function App() {
 
   // Guarda el texto escrito en el campo de búsqueda.
   const [busqueda, setBusqueda] = useState("");
+
+  // Guarda los héroes reclutados.
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
 
   // Carga el catálogo cuando se abre la app o se solicita un reintento.
   useEffect(() => {
@@ -73,11 +77,14 @@ export function App() {
       ? filtrarHeroes(estado.datos, busqueda)
       : [];
 
-  // Resume los primeros tres héroes cuando el catálogo ya está cargado.
-  const resumen =
-    estado.estado === "listo"
-      ? resumirEquipo(estado.datos.slice(0, 3))
-      : null;
+  // Resume el equipo reclutado; también funciona cuando está vacío.
+  const resumen = resumirEquipo(equipo);
+
+  // Intenta agregar el héroe al equipo y registra cuál se pulsó.
+  const onReclutar = (heroe: Heroe) => {
+    setEquipo(actual => reclutar(actual, heroe));
+    setHeroeSeleccionado(heroe);
+  };
 
   return (
     <main>
@@ -85,9 +92,11 @@ export function App() {
         <p>RETO 04 / MI LABORATORIO</p>
         <h1>NEXO</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
+        {/* Muestra cuántos héroes hay en el equipo. */}
+        <p>Equipo: {equipo.length}/4 héroes</p>
       </header>
 
-      {/* Muestra el coste, la potencia y los roles del equipo de ejemplo. */}
+      {/* Muestra el coste, la potencia y los roles del equipo reclutado */}
       {resumen && (
         <section>
           <p>Coste: {resumen.coste}</p>
@@ -125,9 +134,7 @@ export function App() {
               <TarjetaHeroe
                 key={heroe.id}
                 heroe={heroe}
-                onReclutar={heroeElegido =>
-                  setHeroeSeleccionado(heroeElegido)
-                }
+                onReclutar={onReclutar}
               />
             ))}
           </div>

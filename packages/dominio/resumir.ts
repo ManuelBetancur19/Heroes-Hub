@@ -1,8 +1,9 @@
 import type { Heroe } from "./tipos";
+import { sumarCreditos } from "./reclutar";
 
 export function resumirEquipo(equipo: Heroe[]) {
-  // Suma el coste de cada héroe; empieza en 0.
-  const coste = equipo.reduce((total, heroe) => total + heroe.coste, 0);
+  // Extrae los costes y los pasa como argumentos a sumarCreditos.
+  const coste = sumarCreditos(...equipo.map(heroe => heroe.coste));
 
   // Suma las tres estadísticas de todos los héroes.
   const sumaEstadisticas = equipo.reduce(
