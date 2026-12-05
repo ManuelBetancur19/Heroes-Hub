@@ -4,31 +4,31 @@ Cada tema necesita implementación y prueba. Este archivo no es una calificació
 
 ## Módulo 3 · Gestores de paquetes
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `package.json`: dependencias (`react`, `react-dom`), dependencias de desarrollo (`vite`, `typescript`) y scripts como `dev`, `build` y `typecheck`. `package-lock.json`: registro de las versiones instaladas.
+Prueba o captura: `npm run dev` terminó correctamente
+Qué aprendí: Aprendí que npm instala y administra los paquetes del proyecto. `package.json` registra las dependencias y los comandos disponibles, mientras que `package-lock.json` guarda las versiones instaladas.
+Pendiente: Ninguno
 
 ## Módulo 4 · Primer proyecto React y Vite
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `labs/vite/src/main.tsx` (`createRoot`), `labs/vite/src/App.tsx` (`App`) y `labs/vite/src/components/tarjetaHero/TarjetaHero.tsx` (`TarjetaHeroe`).
+Prueba o captura: Con `npm run dev` vi el catálogo y comprobé que la búsqueda cambia los héroes mostrados. `npm run build` terminó correctamente.
+Qué aprendí: Aprendí a dividir la interfaz en componentes React, pasarles datos y callbacks mediante props, y usar Vite para desarrollo y compilación.
+Pendiente: Ninguno
 
 ## Módulo 3 · TypeScript profundizado
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `tsconfig.json` (`strict`); `packages/dominio/estado.ts` (`EstadoCarga<T>` y `esObjeto`); `packages/dominio/esquemas.ts` (`HeroeSchema` y `CatalogoSchema`); `labs/vite/src/App.tsx`.
+Prueba o captura: `npm run dev` pasó en una comprobación anterior. Zod rechazó el coste `"120"` y reportó la ruta `heroes.0.coste`.
+Qué aprendí: En este módulo implementé Zod para validar en ejecución los datos externos antes de guardarlos. También aprendí a usar genéricos y estados discriminados para representar la carga.
+Pendiente: Ninguno
 
 ## Módulo 3 · Funciones flecha y anónimas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/filtrar.ts` (`filtrarHeroes`); `labs/vite/src/App.tsx` (`onChange` del campo de búsqueda); `labs/vite/src/components/tarjetaHero/TarjetaHero.tsx` (`onClick` de Reclutar).
+Prueba o captura: Con `npm run dev`, busqué un héroe y el catálogo mostró los resultados coincidentes.![alt text](buscar_héroe.png)
+Qué aprendí: Aprendí a usar funciones flecha como callbacks de `filter` y como manejadores de eventos. También vi que un cierre léxico conserva valores como el texto normalizado o el héroe de una tarjeta.
+Pendiente: Ninguno
 
 ## Módulo 3 · Recorrer arrays y objetos
 
