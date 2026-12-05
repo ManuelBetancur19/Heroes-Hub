@@ -7,8 +7,15 @@ import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar } from "../../../packages/dominio/reclutar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
+import { cargarJSON } from "../../../packages/dominio/cargar";
 
 export function App() {
+
+  // Mantiene la URL configurable y usa la base predeterminada si no hay una configurada.
+  const url =
+    import.meta.env.VITE_API_URL ||
+    "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
+
   // Guarda si los héroes están cargando, listos o hubo un error.
   const [estado, setEstado] = useState<EstadoCarga<Heroe[]>>({
     estado: "cargando",
@@ -39,36 +46,21 @@ export function App() {
     const controller = new AbortController();
     setEstado({ estado: "cargando" });
 
-    // Trae los datos de la API
-    fetch(
-      (import.meta.env.VITE_API_URL ||
-        "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") +
-      "/catalogo",
-      { signal: controller.signal }
-    )
-      .then(async response => {
-        if (!response.ok) {
-          throw new Error("No pudimos cargar los héroes");
-        }
-
-        // La respuesta externa no se considera válida hasta comprobarla.
-        const datos: unknown = await response.json();
+    // Carga el catálogo; Zod validará la respuesta antes de guardarla.
+    cargarJSON<unknown>(`${url}/catalogo`, controller.signal)
+      .then(datos => {
         const resultado = CatalogoSchema.safeParse(datos);
 
-        // Si Zod encuentra datos incorrectos, envía el detalle al catch.
+        // Si Zod rechaza la respuesta, el catch mostrará el error.
         if (!resultado.success) {
-          const detalle = resultado.error.issues
-            .map(issue => `${issue.path.join(".")}: ${issue.message}`)
-            .join("; ");
-
-          throw new Error(`Catálogo inválido: ${detalle}`);
+          throw new Error("Catálogo inválido");
         }
 
-        // Guarda los héroes solo después de que Zod los valide.
+        // Guarda los héroes después de validarlos.
         setEstado({ estado: "listo", datos: resultado.data.heroes });
       })
       .catch(error => {
-        // Ignora el error si la petición se canceló al desmontar el componente.
+        // Evita mostrar un error cuando la petición fue cancelada.
         if (!controller.signal.aborted) {
           setEstado({ estado: "error", mensaje: String(error) });
         }

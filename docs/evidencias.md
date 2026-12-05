@@ -49,14 +49,13 @@ Pendiente: Ninguno
 Archivo y símbolo:packages/dominio/etiqueta.ts` (`etiquetaMision`); `labs/vite/src/App.tsx` (importa la función y muestra la etiqueta en el encabezado).
 Prueba o captura: Pendiente de registrar los resultados de las pruebas: sin misión devuelve “Sin misión” y `100`; conserva un presupuesto `0` y un nombre vacío.
 Qué aprendí: Aprendí a desestructurar datos, usar `??` para valores por defecto que conservan `0` y `""`.
-Pendiente: Implementar el import dinámico que carga el detalle al abrir una misión y confirmar que las pruebas pasaron.
-
+Pendiente: Implementar el import dinámico que carga el detalle al abrir una misión
 ## Módulo 3 · Funciones síncronas y asíncronas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/cargar.ts` (`cargarJSON<T>`); `labs/vite/src/App.tsx` (usa la función para cargar el catálogo, pasa la señal de cancelación y permite reintentar).
+Prueba o captura: Las pruebas del editor pasaron: una respuesta `200` devuelve su JSON, una `404` produce un error y la señal de cancelación se pasa a `fetch`. ![alt text](cargas.png)
+Qué aprendí: Aprendí a cargar datos con `fetch` y `await`, manejar errores HTTP y pasar un `AbortSignal` para cancelar una petición. El genérico describe el tipo esperado, pero no valida el JSON en ejecución.
+Pendiente: usar `Promise.all` cuando carguemos dos recursos independientes en paralelo.
 
 ## Módulo 4 · Hooks desde cero
 
