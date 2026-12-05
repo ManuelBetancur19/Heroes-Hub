@@ -32,10 +32,10 @@ Pendiente: Ninguno
 
 ## Módulo 3 · Recorrer arrays y objetos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/resumir.ts` (`resumirEquipo`); `labs/vite/src/App.tsx` (importa la función y muestra el resumen).
+Prueba o captura: ![alt text](resumen_estadisticas.png)
+Qué aprendí: Aprendí a usar `reduce` para sumar costes y estadísticas, `map` para obtener los roles y `Set` para eliminar roles repetidos.
+Pendiente: Ninguno
 
 ## Módulo 3 · Spread y rest
 

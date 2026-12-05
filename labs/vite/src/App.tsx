@@ -4,6 +4,7 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { CatalogoSchema } from "../../../packages/dominio/esquemas";
 import { TarjetaHeroe } from "./components/tarjetaHero/TarjetaHero";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 
 export function App() {
   // Guarda si los héroes están cargando, listos o hubo un error.
@@ -31,7 +32,7 @@ export function App() {
     fetch(
       (import.meta.env.VITE_API_URL ||
         "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") +
-        "/catalogo",
+      "/catalogo",
       { signal: controller.signal }
     )
       .then(async response => {
@@ -72,6 +73,12 @@ export function App() {
       ? filtrarHeroes(estado.datos, busqueda)
       : [];
 
+  // Resume los primeros tres héroes cuando el catálogo ya está cargado.
+  const resumen =
+    estado.estado === "listo"
+      ? resumirEquipo(estado.datos.slice(0, 3))
+      : null;
+
   return (
     <main>
       <header>
@@ -79,6 +86,15 @@ export function App() {
         <h1>NEXO</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
+
+      {/* Muestra el coste, la potencia y los roles del equipo de ejemplo. */}
+      {resumen && (
+        <section>
+          <p>Coste: {resumen.coste}</p>
+          <p>Potencia: {resumen.potencia}</p>
+          <p>Roles: {resumen.roles.join(", ")}</p>
+        </section>
+      )}
 
       {/* Muestra el nombre del héroe reclutado o "Ninguno". */}
       <p>Héroe seleccionado: {heroeSeleccionado?.nombre ?? "Ninguno"}</p>
