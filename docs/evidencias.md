@@ -59,10 +59,10 @@ Pendiente: usar `Promise.all` cuando carguemos dos recursos independientes en pa
 
 ## Módulo 4 · Hooks desde cero
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `labs/vite/src/hooks/useCatalogo.ts` (`useCatalogo`); `labs/vite/src/App.tsx` (`equipoReducer` y `useReducer`).
+Prueba o captura: El hook pasa un `AbortSignal` a `cargarJSON` y aborta la petición en la limpieza del efecto. Las pruebas previas de `cargarJSON` comprobaron respuestas `200`, `404` y el envío de la señal.
+Qué aprendí: Aprendí a encapsular la carga en un hook propio, limpiar efectos con `AbortController` y gestionar el equipo con `useReducer`.
+Pendiente: Aprendí a encapsular la carga en un hook propio, limpiar efectos con `AbortController` y gestionar el equipo con `useReducer`.
 
 ## Módulo 5 · Gestión de estado global
 
